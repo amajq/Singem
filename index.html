@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سين جيم 100 | تحدي المعلومات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --card: #131b2e;
+      --card-2: #1a243d;
+      --border: #283554;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #f59e0b;
+      --primary-dark: #d97706;
+      --team1: #3b82f6;
+      --team2: #ef4444;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 95px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    header {
+      background: rgba(10, 14, 26, 0.94);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 68px; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.35rem; }
+    .brand-icon {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #000; width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .stats-pill {
+      background: var(--card-2); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+      color: #fbbf24;
+    }
+
+    /* Setup Screen */
+    .hero { text-align: center; padding: 28px 0 18px; }
+    .hero h1 { font-size: 1.85rem; font-weight: 900; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 0.95rem; }
+
+    .teams-box {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 16px;
+    }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: var(--muted); }
+    .field input {
+      width: 100%; background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text); padding: 11px 14px; border-radius: 10px; font-size: 0.95rem; outline: none;
+    }
+    .field input:focus { border-color: var(--primary); }
+
+    .controls-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      justify-content: space-between; margin-bottom: 14px;
+    }
+    .search-input {
+      flex: 1; min-width: 220px; background: var(--card); border: 1px solid var(--border);
+      color: var(--text); padding: 11px 16px; border-radius: 12px; font-size: 0.95rem; outline: none;
+    }
+    .btn {
+      border: none; padding: 10px 16px; border-radius: 12px; font-weight: 800;
+      font-size: 0.9rem; cursor: pointer; transition: 0.15s;
+    }
+    .btn-purple { background: #6366f1; color: #fff; }
+    .btn-dark { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .sections-tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .sec-tab {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; white-space: nowrap;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .sec-tab.active { background: var(--primary); color: #000; border-color: var(--primary); }
+
+    .cats-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 12px;
+    }
+    .cat-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 14px;
+      padding: 14px 12px; text-align: center; cursor: pointer; position: relative; transition: 0.15s;
+    }
+    .cat-card:hover { border-color: #475569; }
+    .cat-card.selected-t1 { border-color: var(--team1); background: rgba(59, 130, 246, 0.14); }
+    .cat-card.selected-t2 { border-color: var(--team2); background: rgba(239, 68, 68, 0.14); }
+    .cat-badge {
+      position: absolute; top: 8px; right: 8px; font-size: 0.7rem; font-weight: 800;
+      padding: 2px 8px; border-radius: 6px; color: #fff;
+    }
+    .cat-icon { font-size: 2rem; margin-bottom: 6px; display: block; }
+    .cat-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+    .cat-meta { font-size: 0.78rem; color: var(--muted); }
+
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(19, 27, 46, 0.96); border-top: 1px solid var(--border);
+      padding: 12px 16px; z-index: 60; backdrop-filter: blur(8px);
+    }
+    .bottom-inner {
+      max-width: 1120px; margin: 0 auto; display: flex;
+      justify-content: space-between; align-items: center; gap: 12px;
+    }
+
+    /* Game Board */
+    #gameScreen { display: none; padding-top: 18px; }
+    .scoreboard {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px;
+    }
+    .team-panel {
+      background: var(--card); border: 2px solid var(--border); border-radius: 16px;
+      padding: 14px; text-align: center;
+    }
+    .team-panel.active-turn { box-shadow: 0 0 0 2px var(--primary); }
+    .t1-border { border-color: var(--team1); }
+    .t2-border { border-color: var(--team2); }
+    .team-score { font-size: 2rem; font-weight: 900; margin: 4px 0; }
+    .score-btns { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
+    .mini-btn {
+      background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+      padding: 3px 10px; border-radius: 8px; font-weight: 800; cursor: pointer;
+    }
+    .lifelines { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+    .life-btn {
+      background: var(--card-2); border: 1px solid var(--border); color: #fbbf24;
+      padding: 5px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .life-btn.used { opacity: 0.35; text-decoration: line-through; cursor: not-allowed; }
+    .life-btn.armed { background: var(--primary); color: #000; }
+
+    .board-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+      overflow-x: auto; padding-bottom: 12px;
+    }
+    .board-col { min-width: 135px; display: flex; flex-direction: column; gap: 8px; }
+    .col-header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 6px; text-align: center; font-weight: 800; font-size: 0.85rem;
+      min-height: 62px; display: flex; align-items: center; justify-content: center;
+    }
+    .q-tile {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 8px; text-align: center; font-size: 1.25rem; font-weight: 900;
+      color: var(--primary); cursor: pointer; transition: 0.15s;
+    }
+    .q-tile:hover:not(.done) { background: var(--card-2); border-color: var(--primary); }
+    .q-tile.done { opacity: 0.25; cursor: not-allowed; color: var(--muted); }
+
+    /* Question Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+      z-index: 100; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      max-width: 640px; width: 100%; padding: 24px; text-align: center;
+    }
+    .timer-ring {
+      display: inline-block; background: var(--card-2); border: 2px solid var(--primary);
+      padding: 6px 20px; border-radius: 999px; font-size: 1.4rem; font-weight: 900;
+      color: var(--primary); margin: 10px 0;
+    }
+    .q-text { font-size: 1.35rem; font-weight: 800; margin: 18px 0; line-height: 1.6; }
+    .a-box {
+      display: none; background: rgba(16, 185, 129, 0.15); border: 1px solid var(--success);
+      color: #6ee7b7; padding: 14px; border-radius: 12px; font-size: 1.2rem; font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.45rem; }
+      .q-text { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-icon">س</div>
+        <span>سين جيم 100</span>
+      </div>
+      <div id="bankCounter" class="stats-pill">جاري تحميل البنك...</div>
+    </div>
+  </header>
+
+  <!-- شاشة الإعداد -->
+  <main id="setupScreen" class="container">
+    <section class="hero">
+      <h1>اختر 6 فئات وابدأ التحدي</h1>
+      <p>أول 3 فئات للفريق الأول، وآخر 3 فئات للفريق الثاني • عشوائية ذكية بلا تكرار</p>
+    </section>
+
+    <div class="teams-box">
+      <div class="field">
+        <label>اسم الفريق الأول (أول 3 فئات)</label>
+        <input type="text" id="t1NameInput" value="فريق النشامى" />
+      </div>
+      <div class="field">
+        <label>اسم الفريق الثاني (آخر 3 فئات)</label>
+        <input type="text" id="t2NameInput" value="فريق الصقور" />
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <input type="text" id="searchInput" class="search-input" placeholder="ابحث في 100 فئة (مثال: باب الحارة، ناروتو، ببجي...)" />
+      <button type="button" id="randomCatsBtn" class="btn btn-purple">🎲 اختيار عشوائي</button>
+      <button type="button" id="clearCatsBtn" class="btn btn-dark">مسح</button>
+      <button type="button" id="resetHistoryBtn" class="btn btn-dark">تصفير سجل الأسئلة</button>
+    </div>
+
+    <div id="sectionsTabs" class="sections-tabs"></div>
+    <div id="catsGrid" class="cats-grid"></div>
+
+    <div class="bottom-bar">
+      <div class="bottom-inner">
+        <div>
+          <strong id="selectedCountText">المختارة: 0 / 6</strong>
+          <div style="font-size: 0.8rem; color: var(--muted);" id="selectedNamesText">اختر 6 فئات للمتابعة</div>
+        </div>
+        <button type="button" id="startGameBtn" class="btn btn-gold" disabled>ابدأ اللعبة الآن</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- شاشة اللعب -->
+  <section id="gameScreen" class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <button type="button" id="backSetupBtn" class="btn btn-dark">← تغيير الفئات</button>
+      <span id="turnBanner" class="stats-pill">دور: فريق النشامى</span>
+    </div>
+
+    <div class="scoreboard">
+      <div id="panelT1" class="team-panel t1-border active-turn">
+        <div id="lblT1" style="font-weight:800; color:#60a5fa;">فريق النشامى</div>
+        <div id="scoreT1" class="team-score">0</div>
+        <div class="score-btns">
+          <button class="mini-btn" onclick="adjustScore(1, 100)">+100</button>
+          <button class="mini-btn" onclick="adjustScore(1, -100)">-100</button>
+        </div>
+        <div class="lifelines">
+          <button id="life_1_double" class="life-btn" onclick="useLifeline(1, 'double')">دبل x2</button>
+          <button id="life_1_call" class="life-btn" onclick="useLifeline(1, 'call')">اتصال +60ث</button>
+          <button id="life_1_two" class="life-btn" onclick="useLifeline(1, 'two')">إجابتين</button>
+        </div>
+      </div>
+
+      <div id="panelT2" class="team-panel t2-border">
+        <div id="lblT2" style="font-weight:800; color:#f87171;">فريق الصقور</div>
+        <div id="scoreT2" class="team-score">0</div>
+        <div class="score-btns">
+          <button class="mini-btn" onclick="adjustScore(2, 100)">+100</button>
+          <button class="mini-btn" onclick="adjustScore(2, -100)">-100</button>
+        </div>
+        <div class="lifelines">
+          <button id="life_2_double" class="life-btn" onclick="useLifeline(2, 'double')">دبل x2</button>
+          <button id="life_2_call" class="life-btn" onclick="useLifeline(2, 'call')">اتصال +60ث</button>
+          <button id="life_2_two" class="life-btn" onclick="useLifeline(2, 'two')">إجابتين</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="boardGrid" class="board-grid"></div>
+  </section>
+
+  <!-- نافذة السؤال -->
+  <div id="qModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span id="modalCatTag" class="stats-pill">الفئة</span>
+        <span id="modalPtsTag" class="stats-pill">200 نقطة</span>
+      </div>
+      <div id="timerDisplay" class="timer-ring">60</div>
+      <div id="timerPhase" style="font-size:0.85rem; color:var(--muted);">وقت الفريق الأساسي</div>
+      <div id="modalQuestion" class="q-text">نص السؤال هنا</div>
+      <div id="modalAnswer" class="a-box">الإجابة هنا</div>
+
+      <div class="modal-actions">
+        <button type="button" id="swapQBtn" class="btn btn-purple">🔄 تبديل السؤال عشوائياً</button>
+        <button type="button" id="showAnsBtn" class="btn btn-gold">إظهار الإجابة</button>
+        <button type="button" id="winT1Btn" class="btn" style="background:#3b82f6;color:#fff;display:none;">فاز الفريق الأول</button>
+        <button type="button" id="winT2Btn" class="btn" style="background:#ef4444;color:#fff;display:none;">فاز الفريق الثاني</button>
+        <button type="button" id="noWinBtn" class="btn btn-dark" style="display:none;">لا أحد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ربط ملف بنك الأسئلة الخارجي -->
+  <script src="questions.js"></script>
+  <script>
+    const CATEGORIES = window.SJ_CATEGORIES || [];
+    const ALL_QUESTIONS = window.SJ_QUESTIONS || [];
+
+    let selectedIds = [];
+    let activeSection = 'الكل';
+    let searchTerm = '';
+    let scores = { 1: 0, 2: 0 };
+    let currentTurn = 1;
+    let doubleActive = false;
+    let timerInterval = null;
+    let currentQ = null;
+    let currentTileBtn = null;
+
+    const usedQuestions = new Set(JSON.parse(localStorage.getItem('sj_used_q') || '[]'));
+
+    function saveUsed() {
+      localStorage.setItem('sj_used_q', JSON.stringify([...usedQuestions]));
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initApp() {
+      document.getElementById('bankCounter').textContent =
+        `${CATEGORIES.length} فئة • ${ALL_QUESTIONS.length} سؤال`;
+
+      const sections = ['الكل', ...new Set(CATEGORIES.map(c => c.sec))];
+      const tabsEl = document.getElementById('sectionsTabs');
+      tabsEl.innerHTML = sections.map(sec =>
+        `<button class="sec-tab ${sec === activeSection ? 'active' : ''}" onclick="setSection('${sec}')">${sec}</button>`
+      ).join('');
+
+      renderCategories();
+    }
+
+    function setSection(sec) {
+      activeSection = sec;
+      initApp();
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById('catsGrid');
+      const filtered = CATEGORIES.filter(c => {
+        const matchSec = activeSection === 'الكل' || c.sec === activeSection;
+        const matchTxt = c.name.includes(searchTerm);
+        return matchSec && matchTxt;
+      });
+
+      grid.innerHTML = filtered.map(cat => {
+        const idx = selectedIds.indexOf(cat.id);
+        let cls = 'cat-card';
+        let badge = '';
+        if (idx > -1 && idx < 3) {
+          cls += ' selected-t1';
+          badge = `<span class="cat-badge" style="background:#3b82f6;">فريق 1</span>`;
+        } else if (idx >= 3) {
+          cls += ' selected-t2';
+          badge = `<span class="cat-badge" style="background:#ef4444;">فريق 2</span>`;
+        }
+        const qCount = ALL_QUESTIONS.filter(q => q.c === cat.id).length;
+        return `
+          <div class="${cls}" onclick="toggleCat('${cat.id}')">
+            ${badge}
+            <span class="cat-icon">${cat.icon}</span>
+            <div class="cat-title">${cat.name}</div>
+            <div class="cat-meta">${cat.sec} • ${qCount} سؤال</div>
+          </div>
+        `;
+      }).join('');
+
+      updateBottomBar();
+    }
+
+    function toggleCat(id) {
+      const idx = selectedIds.indexOf(id);
+      if (idx > -1) {
+        selectedIds.splice(idx, 1);
+      } else {
+        if (selectedIds.length >= 6) return;
+        selectedIds.push(id);
+      }
+      renderCategories();
+    }
+
+    function updateBottomBar() {
+      document.getElementById('selectedCountText').textContent = `المختارة: ${selectedIds.length} / 6`;
+      const names = selectedIds.map(id => CATEGORIES.find(c => c.id === id)?.name).join(' • ');
+      document.getElementById('selectedNamesText').textContent = names || 'اختر 6 فئات للمتابعة';
+      document.getElementById('startGameBtn').disabled = selectedIds.length !== 6;
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchTerm = e.target.value.trim();
+      renderCategories();
+    });
+
+    document.getElementById('randomCatsBtn').addEventListener('click', () => {
+      selectedIds = shuffle(CATEGORIES).slice(0, 6).map(c => c.id);
+      renderCategories();
+    });
+
+    document.getElementById('clearCatsBtn').addEventListener('click', () => {
+      selectedIds = [];
+      renderCategories();
+    });
+
+    document.getElementById('resetHistoryBtn').addEventListener('click', () => {
+      usedQuestions.clear();
+      saveUsed();
+      alert('تم تصفير سجل الأسئلة الملعوبة بنجاح!');
+    });
+
+    document.getElementById('startGameBtn').addEventListener('click', () => {
+      const t1 = document.getElementById('t1NameInput').value.trim() || 'الفريق الأول';
+      const t2 = document.getElementById('t2NameInput').value.trim() || 'الفريق الثاني';
+      document.getElementById('lblT1').textContent = t1;
+      document.getElementById('lblT2').textContent = t2;
+      document.getElementById('winT1Btn').textContent = `فاز ${t1}`;
+      document.getElementById('winT2Btn').textContent = `فاز ${t2}`;
+
+      scores = { 1: 0, 2: 0 };
+      currentTurn = 1;
+      updateScoreUI();
+      buildBoard();
+
+      document.getElementById('setupScreen').style.display = 'none';
+      document.getElementById('gameScreen').style.display = 'block';
+    });
+
+    document.getElementById('backSetupBtn').addEventListener('click', () => {
+      document.getElementById('gameScreen').style.display = 'none';
+      document.getElementById('setupScreen').style.display = 'block';
+    });
+
+    function buildBoard() {
+      const board = document.getElementById('boardGrid');
+      const levels = [200, 200, 400, 400, 600, 600];
+      board.innerHTML = selectedIds.map(catId => {
+        const cat = CATEGORIES.find(c => c.id === catId);
+        const tiles = levels.map((pts, i) =>
+          `<button class="q-tile" onclick="openQuestion('${catId}', ${pts}, this)">${pts}</button>`
+        ).join('');
+        return `
+          <div class="board-col">
+            <div class="col-header">${cat.icon}<br>${cat.name}</div>
+            ${tiles}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickRandomQuestion(catId, pts) {
+      let pool = ALL_QUESTIONS.filter(q => q.c === catId && q.p === pts && !usedQuestions.has(q.id));
+      if (pool.length === 0) {
+        pool = ALL_QUESTIONS.filter(q => q.c === catId && !usedQuestions.has(q.id));
+      }
+      if (pool.length === 0) {
+        pool = ALL_QUESTIONS.filter(q => q.c === catId);
+      }
+      if (pool.length === 0) return null;
+      return shuffle(pool)[0];
+    }
+
+    function openQuestion(catId, pts, btnEl) {
+      if (btnEl.classList.contains('done')) return;
+      const q = pickRandomQuestion(catId, pts);
+      if (!q) {
+        alert('لا توجد أسئلة مضافة لهذه الفئة بعد في ملف questions.js');
+        return;
+      }
+
+      currentTileBtn = btnEl;
+      currentQ = { ...q, activePts: doubleActive ? pts * 2 : pts };
+      doubleActive = false;
+      document.querySelectorAll('.life-btn').forEach(b => b.classList.remove('armed'));
+
+      usedQuestions.add(q.id);
+      saveUsed();
+
+      const cat = CATEGORIES.find(c => c.id === catId);
+      document.getElementById('modalCatTag').textContent = `${cat.icon} ${cat.name}`;
+      document.getElementById('modalPtsTag').textContent = `${currentQ.activePts} نقطة`;
+      document.getElementById('modalQuestion').textContent = q.q;
+      document.getElementById('modalAnswer').textContent = `الإجابة: ${q.a}`;
+      document.getElementById('modalAnswer').style.display = 'none';
+
+      document.getElementById('showAnsBtn').style.display = 'inline-block';
+      document.getElementById('swapQBtn').style.display = 'inline-block';
+      document.getElementById('winT1Btn').style.display = 'none';
+      document.getElementById('winT2Btn').style.display = 'none';
+      document.getElementById('noWinBtn').style.display = 'none';
+
+      document.getElementById('qModal').style.display = 'flex';
+      startTimer(60, 'وقت الفريق الأساسي');
+    }
+
+    document.getElementById('swapQBtn').addEventListener('click', () => {
+      if (!currentQ) return;
+      const nextQ = pickRandomQuestion(currentQ.c, currentQ.p);
+      if (!nextQ) return;
+      usedQuestions.add(nextQ.id);
+      saveUsed();
+      currentQ = { ...nextQ, activePts: currentQ.activePts };
+      document.getElementById('modalQuestion').textContent = nextQ.q;
+      document.getElementById('modalAnswer').textContent = `الإجابة: ${nextQ.a}`;
+      startTimer(60, 'وقت الفريق الأساسي (سؤال بديل)');
+    });
+
+    function startTimer(seconds, label) {
+      clearInterval(timerInterval);
+      let left = seconds;
+      const display = document.getElementById('timerDisplay');
+      document.getElementById('timerPhase').textContent = label;
+      display.textContent = left;
+
+      timerInterval = setInterval(() => {
+        left--;
+        display.textContent = left;
+        if (left <= 0) {
+          clearInterval(timerInterval);
+          if (seconds === 60) {
+            startTimer(30, 'انتهى الوقت! 30 ثانية للفريق المنافس');
+          } else {
+            document.getElementById('timerPhase').textContent = 'انتهى الوقت بالكامل!';
+          }
+        }
+      }, 1000);
+    }
+
+    document.getElementById('showAnsBtn').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      document.getElementById('modalAnswer').style.display = 'block';
+      document.getElementById('showAnsBtn').style.display = 'none';
+      document.getElementById('swapQBtn').style.display = 'none';
+      document.getElementById('winT1Btn').style.display = 'inline-block';
+      document.getElementById('winT2Btn').style.display = 'inline-block';
+      document.getElementById('noWinBtn').style.display = 'inline-block';
+    });
+
+    function finishQuestion(winnerTeam) {
+      if (winnerTeam === 1 || winnerTeam === 2) {
+        scores[winnerTeam] += currentQ.activePts;
+      }
+      if (currentTileBtn) currentTileBtn.classList.add('done');
+      currentTurn = currentTurn === 1 ? 2 : 1;
+      updateScoreUI();
+      document.getElementById('qModal').style.display = 'none';
+    }
+
+    document.getElementById('winT1Btn').addEventListener('click', () => finishQuestion(1));
+    document.getElementById('winT2Btn').addEventListener('click', () => finishQuestion(2));
+    document.getElementById('noWinBtn').addEventListener('click', () => finishQuestion(0));
+
+    function adjustScore(team, delta) {
+      scores[team] += delta;
+      updateScoreUI();
+    }
+
+    function useLifeline(team, type) {
+      const btn = document.getElementById(`life_${team}_${type}`);
+      if (btn.classList.contains('used')) return;
+      btn.classList.add('used');
+      if (type === 'double') {
+        doubleActive = true;
+        btn.classList.add('armed');
+      } else if (type === 'call') {
+        const cur = parseInt(document.getElementById('timerDisplay').textContent || '0', 10);
+        if (document.getElementById('qModal').style.display === 'flex') {
+          startTimer(cur + 60, 'تم تفعيل اتصال بصديق (+60 ثانية)');
+        }
+      }
+    }
+
+    function updateScoreUI() {
+      document.getElementById('scoreT1').textContent = scores[1];
+      document.getElementById('scoreT2').textContent = scores[2];
+      const tName = currentTurn === 1
+        ? document.getElementById('lblT1').textContent
+        : document.getElementById('lblT2').textContent;
+      document.getElementById('turnBanner').textContent = `دور: ${tName}`;
+      document.getElementById('panelT1').classList.toggle('active-turn', currentTurn === 1);
+      document.getElementById('panelT2').classList.toggle('active-turn', currentTurn === 2);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
